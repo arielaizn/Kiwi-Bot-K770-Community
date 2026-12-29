@@ -1,0 +1,17 @@
+.env
+data/
+node_modules/
+*.sqlite*
+*.log
+.DS_Store
+.env.*
+!.env.example
+.playwright-mcp/
+backups/
+*.pem
+*.key
+*.p12
+*.dmg
+*.tgz
+*.zip
+settings.json

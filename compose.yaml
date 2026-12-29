@@ -1,0 +1,27 @@
+name: kiwi-k770
+services:
+  kiwi:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      PORT: "7700"
+      BIND: "0.0.0.0"
+      DATA_DIR: /opt/kiwi/data
+    ports:
+      - "127.0.0.1:7700:7700"
+    volumes:
+      - state:/opt/kiwi/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:7700/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  state:

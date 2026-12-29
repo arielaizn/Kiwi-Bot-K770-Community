@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+    קיווי | ניהול חממת K770</title
+  ><link rel="stylesheet" href="/app.css" /><link rel="icon" href="kiwi.png" />
+  <body>
+    <header>
+      <div>
+        <img src="kiwi.png" alt="" />
+        <div><b>קיווי</b>חממת K770</div>
+        <span id="badge">ניהול</span><button hidden id="stop">עצירת חירום</button
+        ><button hidden id="logout">יציאה</button>
+      </div>
+    </header>
+    <main>
+      <section id="login">
+        <img src="kiwi.png" alt="" />
+        <h1>ניהול קיווי</h1>
+        <p>הקלד את סיסמת הניהול שלך</p>
+        <form>
+          <input
+            name="token"
+            type="password"
+            dir="ltr"
+            placeholder="סיסמה"
+            autocomplete="current-password"
+            required
+          /><button>כניסה</button>
+        </form>
+      </section>
+      <div id="panel" hidden>
+        <nav></nav>
+        <div id="screen"></div>
+      </div>
+      <output hidden></output>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

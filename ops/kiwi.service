@@ -1,0 +1,21 @@
+[Unit]
+Description=K770 Kiwi
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=kiwi
+Group=kiwi
+WorkingDirectory=/opt/kiwi
+EnvironmentFile=/opt/kiwi/.env
+ExecStart=/usr/bin/node /opt/kiwi/src/main.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/kiwi/data
+UMask=0077
+[Install]
+WantedBy=multi-user.target
